@@ -41,51 +41,8 @@ export default function TestTrip() {
     fetchTripData();
   }, [tripId]);
 
-  console.log(tripData)
-
-
-  /*
-  useEffect(() => {
-        const fetchFriends = async () => {
-            if (user) {
-                try {
-                    const userDoc = doc(db, "Users", user.uid);
-                    const userRef = await getDoc(userDoc);
-
-                    if (userRef.exists()) {
-                        const userData = userRef.data();
-                        const friendUIDs = userData.friends || [];
-                        setFriends(friendUIDs);
-
-                        const friendsDetails = await Promise.all(
-                            friendUIDs.map(async (uid) => {
-                                const friendDocRef = doc(db, "Users", uid);
-                                const friendSnapshot = await getDoc(friendDocRef);
-                                if (friendSnapshot.exists()) {
-                                    const friendData = friendSnapshot.data();
-                                    return { uid, username: friendData.username };
-                                }
-                                return null;
-                            })
-                        );
-                        setFriendsData(friendsDetails.filter(Boolean));
-                    }
-                } catch (error) {
-                    console.error("Error fetching friends:", error);
-                }
-            }
-        };
-
-        fetchFriends();
-    }, [user]); */
-
-
-
   const mapRef = useRef(null);
   const [isOpen, setIsOpen] = useState(false);
-  //const [friends, setFriends] = useState([]);
-  //const [selectedFriends, setSelectedFriends] = useState([]);
-  const [userDetails, setUserDetails] = useState(null); // Added userDetails state
   const [formData, setFormData] = useState({
     destination: '',
     startDate: '',
@@ -103,25 +60,6 @@ export default function TestTrip() {
     <DataBlock data={tripData} />
 ];
 
-
-
-  // Fetch user data from Firebase
-  /*const fetchUserData = async () => {
-    onAuthStateChanged(auth, async (user) => {
-      if (user) {
-        try {
-          const userDoc = await getDoc(doc(db, "Users", user.uid));
-          if (userDoc.exists()) {
-            setUserDetails(userDoc.data());
-          } else {
-            console.error("User not found");
-          }
-        } catch (error) {
-          console.error("Error fetching user:", error);
-        }
-      }
-    });
-  }; */
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prevData) => ({
@@ -129,41 +67,6 @@ export default function TestTrip() {
       [name]: value,
     }));
   };
-
-
-  // Fetch friends data
-  /* const fetchFriends = async () => {
-    if (userDetails) {
-      try {
-        const friendsData = userDetails.friends || [];
-        setFriends(friendsData);
-      } catch (error) {
-        console.error("Error fetching friends:", error);
-      }
-    }
-  }; */
-
-  /* useEffect(() => {
-    fetchFriends();
-  }, [userDetails]); */
-
-  // Handle adding friends to trip
-  /* const addFriendToTrip = (friend) => {
-    if (selectedFriends.length >= 8) {
-      setMaxFriendsWarning('Maximum of 8 friends allowed per trip');
-      return;
-    }
-    if (!selectedFriends.includes(friend)) {
-      setSelectedFriends((prev) => [...prev, friend]);
-      setMaxFriendsWarning('');
-    }
-  }; */
-
-  // Handle removing friends from trip
-  /* const removeFriendFromTrip = (friendToRemove) => {
-    setSelectedFriends(selectedFriends.filter(friend => friend !== friendToRemove));
-  }; */
-
 
   const [friends, setFriends] = useState([]);
   const [friendsData, setFriendsData] = useState([]);
@@ -179,7 +82,7 @@ export default function TestTrip() {
 
         if (tripSnap.exists()) {
           const tripData = tripSnap.data();
-          const userUIDs = tripData.users || []; // Assume 'users' is an array of UIDs
+          const userUIDs = tripData.users || []; 
 
           // Fetch usernames for each UID
           const usernamePromises = userUIDs.map(async (uid) => {

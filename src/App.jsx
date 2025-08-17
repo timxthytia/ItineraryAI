@@ -42,7 +42,6 @@ function App() {
         { path: "/trips", element: <Trips /> },
         { path: "/profile", element: <Profile /> },
         { path: "trips/:tripId", element: <TestTripPage /> },
-        //{ path: "/trips/:tripId", element: <TestTripPage /> } // temporary to test trip page
     ];
 
     return (

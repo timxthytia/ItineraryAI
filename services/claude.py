@@ -4,6 +4,8 @@ import os
 from dotenv import load_dotenv
 from datetime import datetime
 
+from typing import Any
+
 
 class ClaudeAPI:
     def __init__(self):
@@ -34,7 +36,20 @@ class ClaudeAPI:
             )
 
             if hasattr(response, 'content'):
-                content = response.content[0].text
+                # `response.content` is a list of blocks (text, tool_use, etc.).
+                # Collect only text blocks safely to avoid attribute errors in type checking.
+                blocks: list[Any] = list(getattr(response, 'content', []) or [])
+                text_parts: list[str] = []
+                for b in blocks:
+                    # SDK objects expose `.type`; dictionaries use ['type']
+                    b_type = getattr(b, 'type', None) or (b.get('type') if isinstance(b, dict) else None)
+                    if b_type == 'text':
+                        t = getattr(b, 'text', None)
+                        if t is None and isinstance(b, dict):
+                            t = b.get('text')
+                        if isinstance(t, str):
+                            text_parts.append(t)
+                content = "\n".join(text_parts) if text_parts else str(response)
                 with open(f"claude_full_response_{timestamp}.txt", 'w', encoding='utf-8') as f:
                     f.write(content)
             else:
@@ -44,7 +59,10 @@ class ClaudeAPI:
 
         except Exception as e:
             print(f"Claude API Error: {e}")
-            print(f"Response type: {type(response)}")
+            try:
+                print(f"Response type: {type(response)}")  # may be undefined if request failed early
+            except Exception:
+                pass
             return None
 
     def _create_itinerary_prompt(self, places_data, trip_params):

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { db, auth } from "./firebase.config"; // Import your Firestore config
+import { db, auth } from "./firebase.config"; 
 import { arrayRemove, doc, getDoc, updateDoc } from "firebase/firestore";
 import Navbar from "./Navbar";
 import AddFriend from "./AddFriend";
@@ -10,7 +10,6 @@ export default function Friends() {
 
   const user = auth.currentUser;
   const currentUserUid = user.uid;
-  //console.log(currentUserUid);
 
   // Retrieve username from user.uid function
   const fetchUsername = async (uid) => {
@@ -18,7 +17,7 @@ export default function Friends() {
       const userDoc = await getDoc(doc(db, "Users", uid));
       if (userDoc.exists()) {
         const userData = userDoc.data();
-        return userData.username; // Assuming the field is called 'username'
+        return userData.username; 
       } else {
         console.error(`User with UID: ${uid} does not exist.`);
         return null;
@@ -37,19 +36,16 @@ export default function Friends() {
 
       // Retrieve the friends array
       const userData = userDoc.data();
-      const friendsList = userData.friends || []; // Default to an empty array if friends is undefined
+      const friendsList = userData.friends || []; 
       
       // Fetch user.usernames for each user.uid
       const friendsData = await Promise.all(
         friendsList.map(async (uid) => {
           const username = await fetchUsername(uid);
-          //console.log({ uid, username: username });
           return { uid, username: username };
         })
       );
-      //console.log(friendsData);
       setFriendsList(friendsData.filter((friend) => friend !== null));
-      //console.log(friendsList);
     } catch (err) {
       console.error("Error fetching friends:", err);
     }

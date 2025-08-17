@@ -23,7 +23,6 @@ export default function SignInwithGoogle() {
     try {
       const userCredential = await signInWithEmailAndPassword(auth, email, password);
       const user = userCredential.user;
-      //console.log(user);
 
       if (user) {
         // Fetch user's data
@@ -56,7 +55,7 @@ export default function SignInwithGoogle() {
       const user = result.user;
       if (user) {
         // Check if the user exists in Firestore
-        const userDocRef = doc(db, "Users", user.uid); // Replace "Users" with your collection name
+        const userDocRef = doc(db, "Users", user.uid); 
         const userDoc = await getDoc(userDocRef);
 
         if (userDoc.exists()) {
@@ -88,24 +87,24 @@ export default function SignInwithGoogle() {
                 className="login-heading"
                 style={{
                   display: "flex",
-                  flexDirection: "column", // Stack items vertically
-                  alignItems: "flex-start", // Align items to the left
-                  gap: "25px", // Add spacing between items
-                  marginBottom: "0px", // Reduce space below the heading
+                  flexDirection: "column", 
+                  alignItems: "flex-start", 
+                  gap: "25px", 
+                  marginBottom: "0px", 
                 }}
               >
                 <div
                   style={{
                     display: "flex",
-                    flexDirection: "row", // Align the logo and ItineraryAI horizontally
-                    alignItems: "center", // Center vertically
-                    gap: "10px", // Space between logo and text
+                    flexDirection: "row", 
+                    alignItems: "center", 
+                    gap: "10px", 
                   }}
                 >
                   <img
                     src={globeLogo}
                     alt="Logo"
-                    style={{ width: "42px", height: "42px" }} // Adjust logo size
+                    style={{ width: "42px", height: "42px" }}
                   />
                   <h1 style={{ margin: 0,  fontWeight:740  }}>ItineraryAI</h1>
                 </div>
@@ -125,10 +124,10 @@ export default function SignInwithGoogle() {
             id="email"
             name="email"
             placeholder="Enter your email"
-            value={email} // Controlled input
-            onChange={handleEmailChange} // Handle input change
+            value={email} 
+            onChange={handleEmailChange} 
             style={{
-              flex: "3.3", // Make the input field longer
+              flex: "3.3",
             }}
           />
           <input
@@ -136,16 +135,16 @@ export default function SignInwithGoogle() {
             id="password"
             name="password"
             placeholder="Enter your password"
-            value={password} // Controlled input
-            onChange={handlePasswordChange} // Handle input change
+            value={password} 
+            onChange={handlePasswordChange} 
             style={{
-              flex: "3.3", // Make the input field longer
+              flex: "3.3", 
             }}
           />
           <button
             type="submit"
             style={{
-              flex: "1", // Make the button shorter
+              flex: "1", 
               padding: "11px 10px",
               backgroundColor: "#646cff",
               color: "white",

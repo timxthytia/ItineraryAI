@@ -4,6 +4,7 @@ from dotenv import load_dotenv
 import json
 from datetime import datetime
 import time
+from typing import Any, Dict, Optional
 
 load_dotenv()
 
@@ -138,10 +139,9 @@ class PlacesAPI:
                 'claude_data': {'places': []}
             }
 
-    def nearby_search(self, location: dict, type: str = None):
+    def nearby_search(self, location: dict, place_type: Optional[str] = None):
         try:
-            url = f"{self.base_url}/places:searchNearby"
-            data = {
+            data: Dict[str, Any] = {
                 'locationRestriction': {
                     'circle': {
                         'center': location,
@@ -149,9 +149,9 @@ class PlacesAPI:
                     }
                 }
             }
-            if type:
-                data['includedTypes'] = [type]
-            return requests.post(url, headers=self.headers, json=data).json()
+            if place_type:
+                data['includedTypes'] = [place_type]
+            return requests.post(f"{self.base_url}/places:searchNearby", headers=self.headers, json=data).json()
         except Exception as e:
             print(f"Nearby Search Error: {e}")
             return None

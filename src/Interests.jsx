@@ -9,13 +9,12 @@ export default function Interests() {
   const [interestsList, setInterestsList] = useState([]);
   const user = auth.currentUser; 
   const currentUserUid = user.uid;
-  //console.log(user.uid);
   
   /* Display interests from interests[] */
   useEffect(() => {
     const unsubscribe = onSnapshot(doc(db, "Users", currentUserUid), (doc) => {
       if (doc.exists()) {
-        setInterestsList(doc.data().interests || []); // Get the interests array or initialize to an empty array
+        setInterestsList(doc.data().interests || []); 
       }
     });
     return () => unsubscribe();
@@ -26,7 +25,7 @@ export default function Interests() {
             .split(' ')
             .map(word => word.charAt(0).toUpperCase() + word.slice(1))
             .join(' ');
-} // for editing input
+}
 
   const handleAddInterest = async () => {
     // prevent empty input
@@ -50,9 +49,9 @@ export default function Interests() {
     const userRef = doc(db, "Users", currentUserUid);
     try {
       await updateDoc(userRef, {
-        interests: arrayUnion(titleCase(interest.trim())), // Add interest in lowercase
+        interests: arrayUnion(titleCase(interest.trim())), 
       });
-      setInterest(""); // Clear input field
+      setInterest(""); 
     } catch (error) {
       console.error("Error adding interest:", error);
     }

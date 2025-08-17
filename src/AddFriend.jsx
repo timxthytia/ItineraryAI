@@ -1,19 +1,15 @@
 import React, { useState } from "react";
-import { db } from "./firebase.config"; // Replace with your Firebase config path
+import { db } from "./firebase.config"; 
 import { getDocs, query, where, collection, updateDoc, arrayUnion, doc } from "firebase/firestore";
 
 export default function SendFriendRequest({ currentUserUid }) {
   const [username, setUsername] = useState("");
-  //console.log(currentUserUid);
   
 
   const handleAddFriend = async (e) => {
-    e.preventDefault();
-    //console.log(username);
-    
+    e.preventDefault();    
 
     if (!username.trim()) {
-      //alert("Please enter a valid username.");
       return;
     }
 

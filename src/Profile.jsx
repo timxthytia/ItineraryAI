@@ -75,7 +75,7 @@ export default function Profile() {
   style={{
     display: "flex",
     flexDirection: "column",
-    alignItems: "flex-start", // Align everything to the left
+    alignItems: "flex-start", 
     gap: "10px",
     marginBottom: "10px",
   }}
@@ -85,10 +85,10 @@ export default function Profile() {
     id="username"
     name="username"
     placeholder="Enter your username (max. 25 characters)"
-    value={username} // Controlled input
-    onChange={handleUsernameChange} // Handle input change
+    value={username}
+    onChange={handleUsernameChange}
     style={{
-      width: "100%", // Full width for better alignment
+      width: "100%", 
     }}
     required
   />
@@ -106,9 +106,9 @@ export default function Profile() {
       display: "flex",
       flexDirection: "row",
       alignItems: "center",
-      gap: "20px", // Space between options
-      marginBottom: "20px", // Add margin at the bottom
-      justifyContent: "flex-start", // Align to the left
+      gap: "20px", 
+      marginBottom: "20px", 
+      justifyContent: "flex-start", 
     }}
   >
     {/* Male Radio Button */}
@@ -116,10 +116,10 @@ export default function Profile() {
       style={{
         display: "flex",
         alignItems: "center",
-        gap: "8px", // Space between custom button and label text
+        gap: "8px", 
         fontSize: "14px",
-        cursor: "pointer", // Pointer for better UX
-        marginBottom: "0", // Ensure labels align evenly
+        cursor: "pointer", 
+        marginBottom: "0", 
       }}
     >
       <input
@@ -130,15 +130,15 @@ export default function Profile() {
         onChange={handleGenderChange}
         required
         style={{
-          display: "none", // Hide the default radio button
+          display: "none", 
         }}
       />
       <span
         style={{
           width: "20px",
           height: "20px",
-          border: "2px solid #646cff", // Border color
-          borderRadius: "50%", // Make it circular
+          border: "2px solid #646cff", 
+          borderRadius: "50%", 
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
@@ -149,7 +149,7 @@ export default function Profile() {
             style={{
               width: "12px",
               height: "12px",
-              backgroundColor: "#646cff", // Fill color when selected
+              backgroundColor: "#646cff",
               borderRadius: "50%",
             }}
           ></span>
@@ -175,7 +175,7 @@ export default function Profile() {
         checked={gender === "female"}
         onChange={handleGenderChange}
         style={{
-          display: "none", // Hide the default radio button
+          display: "none", 
         }}
       />
       <span
@@ -194,7 +194,7 @@ export default function Profile() {
             style={{
               width: "12px",
               height: "12px",
-              backgroundColor: "#646cff", // Fill color when selected
+              backgroundColor: "#646cff", 
               borderRadius: "50%",
             }}
           ></span>

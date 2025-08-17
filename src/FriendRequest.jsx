@@ -14,7 +14,7 @@ export default function FriendRequests({ currentUserUid, fetchUsername }) {
     const friendRequestsArray = userDoc.data()?.friendRequests || [];
     setFriendRequests(friendRequestsArray);
 
-    // Now fetch usernames of users in friendRequests array
+    // Fetch usernames of users in friendRequests array
     const fetchUsernames = async () => {
       const usernamesArray = [];
       for (let uid of friendRequestsArray) {
@@ -54,14 +54,14 @@ export default function FriendRequests({ currentUserUid, fetchUsername }) {
       // Add requester to friendRequests of current_user
       const userDocRef = doc(db, "Users", currentUserUid);
       await updateDoc(userDocRef, {
-        friends: arrayUnion(uidToAccept),  // Add the sender's UID to current user's friends
-        friendRequests: arrayRemove(uidToAccept)  // Remove the friend request
+        friends: arrayUnion(uidToAccept),  
+        friendRequests: arrayRemove(uidToAccept)  
       });
 
       // Add current_user to friendRequests of requester
       const senderDocRef = doc(db, "Users", uidToAccept);
       await updateDoc(senderDocRef, {
-        friends: arrayUnion(currentUserUid),  // Add the current user's UID to the sender's friends
+        friends: arrayUnion(currentUserUid),  
       });
 
       // Remove request from the local state

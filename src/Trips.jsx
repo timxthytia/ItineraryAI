@@ -10,12 +10,10 @@ import { useParams } from 'react-router-dom';
 export default function Trips() {
     const [userDetails, setUserDetails] = useState(null);
     const [userTrips, setUserTrips] = useState([]);
-
     const user = auth.currentUser;
     const currentUserUid = user.uid;
     const navigate = useNavigate();
 
-    //console.log(user);
     const fetchUserTrips = async () => {
       try {
         const userRef = doc(db, "Users", currentUserUid);
@@ -27,7 +25,6 @@ export default function Trips() {
         }
 
         const tripIds = userDoc.data().trips;
-        //console.log(tripIds);
 
         // If user not added to any trips
         if (tripIds.length === 0) {
@@ -47,7 +44,6 @@ export default function Trips() {
           }
         }
 
-        //console.log(trips);
         setUserTrips(trips);
       } catch (error) {
         console.error("Error fetching trips:", error);
@@ -62,10 +58,6 @@ export default function Trips() {
       console.log(`Trip ${tripId} clicked!`);
       navigate(`/trips/${tripId}`); // Redirect to the trip's details page using its ID
     }
-
-
-    
-    
 
       return (
         <div>

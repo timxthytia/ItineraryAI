@@ -21,7 +21,7 @@ export default function DataBlock({ data }) {
     });
   };
   if (!data || !data.days) {
-    return <p>No itinerary data available</p>; // Provide a fallback message if data is missing
+    return <p>No itinerary data available</p>; 
   }
   return (
     <div className={styles.container}>
